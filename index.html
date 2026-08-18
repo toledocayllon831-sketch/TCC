@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Game App</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <!-- ================================
+         TELA INICIAL
+    ================================= -->
+
+    <section id="inicio">
+
+        <div class="topo">
+
+            <div class="lado">
+                <div class="emoji">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+
+                <div class="emoji">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+            </div>
+
+            <div class="titulo">
+
+                <h1>
+                    School Game
+                    <br>
+                    <span>App</span>
+                </h1>
+
+                <p>
+                    Aprenda, jogue e evolua todos os dias.
+                </p>
+
+            </div>
+
+            <div class="lado">
+
+                <div class="emoji">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <div class="emoji">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button id="btnEntrar">
+            ENTRAR
+        </button>
+
+        <div class="frase">
+            ✨ CONQUISTE, EVOLUA E APRENDA ✨
+        </div>
+
+    </section>
+
+
+    <!-- ================================
+         SISTEMA PRINCIPAL
+    ================================= -->
+
+    <section id="principal">
+
+        <nav class="menu">
+
+            <div class="logo-menu">
+                🎓 School Game App
+            </div>
+
+            <div class="status-aluno">
+
+                <button
+                    class="btn-status"
+                    type="button"
+                    onclick="mostrarArea('perfil')"
+                >
+                    👤 <span id="usuario">Jogador</span>
+                </button>
+
+                <div class="status-info">
+                    ⭐ <span id="xp">XP: 0</span>
+                </div>
+
+                <div class="status-info">
+                    🏆 Nível <span id="nivel">1</span>
+                </div>
+
+                <div class="status-info">
+                    ❓ <span id="contador">Perguntas: 0</span>
+                </div>
+
+            </div>
+
+
+            <div class="menu-navegacao">
+
+                <button type="button" onclick="mostrarArea('materias')">
+                    📚 Matérias
+                </button>
+
+                <button type="button" onclick="mostrarArea('jogos')">
+                    🎮 Mini Games
+                </button>
+
+                <button type="button" onclick="mostrarArea('perfil')">
+                    👤 Perfil
+                </button>
+
+                <button type="button" onclick="mostrarArea('conquistas')">
+                    🏆 Conquistas
+                </button>
+
+                <button type="button" onclick="mostrarArea('secretaria')">
+                    🏫 Secretaria
+                </button>
+
+                <button type="button" onclick="mostrarArea('sobre')">
+                    ℹ️ Sobre
+                </button>
+
+            </div>
+
+            <div id="relogio"></div>
+
+        </nav>
+
+
+        <main class="conteudo">
+
+            <!-- ================================
+                 MATÉRIAS / IA
+            ================================= -->
+
+            <div id="materias" class="area">
+
+                <h2>📚 Matérias</h2>
+
+                <p class="boasvindas">
+                    Tire dúvidas e revise conteúdos escolares com o tutor.
+                </p>
+
+
+                <div class="ia-chat-container">
+
+                    <div class="ia-header">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                        <h3>
+                            Tutor de IA Escolar
+                        </h3>
+
+                    </div>
+
+
+                    <div
+                        class="ia-chat-messages"
+                        id="chatMessages"
+                    >
+
+                        <div class="msg bot">
+                            Olá! Sou seu assistente de estudos.
+                            Qual matéria você quer revisar hoje?
+                        </div>
+
+                    </div>
+
+
+                    <div class="ia-input-area">
+
+                        <input
+                            type="text"
+                            id="iaInput"
+                            placeholder="Ex.: O que é fotossíntese?"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            id="btnEnviarIA"
+                        >
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================
+                 PERFIL
+            ================================= -->
+
+            <div id="perfil" class="area">
+
+                <h2>👤 Meu Perfil</h2>
+
+                <p class="boasvindas">
+                    Acompanhe suas informações e sua evolução.
+                </p>
+
+
+                <div class="perfil-container">
+
+                    <div class="perfil-avatar">
+                        👨‍🎓
+                    </div>
+
+                    <div class="perfil-dados">
+
+                        <h3 id="perfilNome">
+                            Jogador
+                        </h3>
+
+                        <p>
+                            🎓 Série:
+                            <strong id="perfilSerie">
+                                Não definida
+                            </strong>
+                        </p>
+
+                        <p>
+                            🏆 Nível:
+                            <strong id="perfilNivel">
+                                1
+                            </strong>
+                        </p>
+
+                        <p>
+                            ⭐ XP:
+                            <strong id="perfilXP">
+                                0
+                            </strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="xp-container">
+
+                    <div class="xp-texto">
+
+                        <span>
+                            Progresso para o próximo nível
+                        </span>
+
+                        <strong>
+                            <span id="xpAtual">0</span>
+                            / 100 XP
+                        </strong>
+
+                    </div>
+
+                    <div class="barra">
+                        <div id="progresso"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="estatisticas">
+
+                    <div class="estatistica-card">
+                        <span>❓</span>
+                        <strong id="estatPerguntas">0</strong>
+                        <p>Perguntas</p>
+                    </div>
+
+                    <div class="estatistica-card">
+                        <span>✅</span>
+                        <strong id="estatAcertos">0</strong>
+                        <p>Acertos</p>
+                    </div>
+
+                    <div class="estatistica-card">
+                        <span>❌</span>
+                        <strong id="estatErros">0</strong>
+                        <p>Erros</p>
+                    </div>
+
+                    <div class="estatistica-card">
+                        <span>🏆</span>
+                        <strong id="estatConquistas">0</strong>
+                        <p>Conquistas</p>
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="btn-principal"
+                    type="button"
+                    onclick="editarPerfil()"
+                >
+                    ✏️ Editar Perfil
+                </button>
+
+
+                <div
+                    id="formPerfil"
+                    class="form-perfil"
+                    style="display:none;"
+                >
+
+                    <h3>✏️ Editar informações</h3>
+
+                    <label for="nomePerfilInput">
+                        Nome
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nomePerfilInput"
+                        placeholder="Digite seu nome"
+                    >
+
+                    <label for="seriePerfilInput">
+                        Série
+                    </label>
+
+                    <select id="seriePerfilInput">
+
+                        <option value="">
+                            Selecione sua série
+                        </option>
+
+                        <option value="1">
+                            1º Ano do Ensino Médio
+                        </option>
+
+                        <option value="2">
+                            2º Ano do Ensino Médio
+                        </option>
+
+                        <option value="3">
+                            3º Ano do Ensino Médio
+                        </option>
+
+                    </select>
+
+                    <button
+                        class="btn-principal"
+                        type="button"
+                        onclick="salvarPerfil()"
+                    >
+                        💾 Salvar Perfil
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================
+                 CONQUISTAS
+            ================================= -->
+
+            <div id="conquistas" class="area">
+
+                <h2>🏆 Minhas Conquistas</h2>
+
+                <p class="boasvindas">
+                    Complete desafios e evolua para desbloquear conquistas.
+                </p>
+
+                <div
+                    id="listaConquistas"
+                    class="conquistas-grid"
+                ></div>
+
+            </div>
+
+
+            <!-- ================================
+                 MINI GAMES
+            ================================= -->
+
+            <div id="jogos" class="area">
+
+                <h2>🎮 Mini Games</h2>
+
+                <p class="boasvindas">
+                    Teste seus conhecimentos e ganhe XP.
+                </p>
+
+
+                <div class="game-status">
+
+                    <div>
+                        🎓 <strong id="gameSerie">Série</strong>
+                    </div>
+
+                    <div>
+                        📚 <strong id="gameMateria">Matéria</strong>
+                    </div>
+
+                    <div>
+                        ⭐ <strong id="gameXP">0 XP</strong>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="selecaoMateria"
+                    class="selecao-materia"
+                >
+
+                    <h3>📚 Escolha uma matéria</h3>
+
+                    <div class="materias-jogo">
+
+                        <button onclick="iniciarJogo('matematica')">
+                            🧮 Matemática
+                        </button>
+
+                        <button onclick="iniciarJogo('portugues')">
+                            📖 Português
+                        </button>
+
+                        <button onclick="iniciarJogo('historia')">
+                            📜 História
+                        </button>
+
+                        <button onclick="iniciarJogo('geografia')">
+                            🌎 Geografia
+                        </button>
+
+                        <button onclick="iniciarJogo('fisica')">
+                            ⚛️ Física
+                        </button>
+
+                        <button onclick="iniciarJogo('quimica')">
+                            🧪 Química
+                        </button>
+
+                        <button onclick="iniciarJogo('biologia')">
+                            🧬 Biologia
+                        </button>
+
+                        <button onclick="iniciarJogo('ingles')">
+                            🇺🇸 Inglês
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="areaPergunta"
+                    class="area-pergunta"
+                    style="display:none;"
+                >
+
+                    <div class="pergunta-topo">
+
+                        <span id="numeroQuestao">
+                            Questão 1/10
+                        </span>
+
+                        <span id="vidas">
+                            ❤️ ❤️ ❤️
+                        </span>
+
+                    </div>
+
+
+                    <div class="pergunta-card">
+
+                        <span
+                            id="categoriaPergunta"
+                            class="categoria"
+                        >
+                            Matemática
+                        </span>
+
+                        <h3 id="textoPergunta">
+                            Pergunta
+                        </h3>
+
+                        <div
+                            id="alternativas"
+                            class="alternativas"
+                        ></div>
+
+                        <div
+                            id="feedback"
+                            class="feedback"
+                        ></div>
+
+                    </div>
+
+
+                    <button
+                        id="btnProxima"
+                        class="btn-proxima"
+                        type="button"
+                        onclick="proximaQuestao()"
+                        style="display:none;"
+                    >
+                        Próxima Questão ➡️
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="resultadoJogo"
+                    class="resultado-jogo"
+                    style="display:none;"
+                >
+
+                    <h3>
+                        🎉 Desafio Finalizado!
+                    </h3>
+
+                    <div id="resultadoFinal"></div>
+
+                    <button
+                        onclick="voltarMiniGames()"
+                        class="btn-principal"
+                        type="button"
+                    >
+                        🎮 Jogar Novamente
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================
+                 SECRETARIA
+            ================================= -->
+
+            <div id="secretaria" class="area">
+
+                <h2>🏫 Secretaria Escolar</h2>
+
+                <p class="boasvindas">
+                    Encontre informações importantes da escola em um só lugar.
+                </p>
+
+
+                <div class="secretaria-grid">
+
+                    <div class="secretaria-card">
+
+                        <div class="icone-card">📍</div>
+
+                        <h3>Endereço</h3>
+
+                        <p>
+                            Rua Moraes Barros, 1884<br>
+                            Centro - Piracicaba/SP<br>
+                            CEP: 13419-240
+                        </p>
+
+                    </div>
+
+
+                    <div class="secretaria-card">
+
+                        <div class="icone-card">📞</div>
+
+                        <h3>Telefone</h3>
+
+                        <p>
+                            (19) 3434-9993
+                        </p>
+
+                    </div>
+
+
+                    <div class="secretaria-card">
+
+                        <div class="icone-card">📧</div>
+
+                        <h3>E-mail</h3>
+
+                        <p>
+                            secretaria@schoolgame.com
+                        </p>
+
+                    </div>
+
+
+                    <div class="secretaria-card">
+
+                        <div class="icone-card">🕒</div>
+
+                        <h3>Horário de Atendimento</h3>
+
+                        <p>
+                            Segunda a Sexta<br>
+                            08h00 às 17h00
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <h2 class="secao-titulo">
+                    📚 Serviços da Secretaria
+                </h2>
+
+                <div class="servicos">
+
+                    <div class="servico">📑 Declaração Escolar</div>
+                    <div class="servico">📚 Histórico Escolar</div>
+                    <div class="servico">📝 Matrículas</div>
+                    <div class="servico">📅 Calendário Escolar</div>
+                    <div class="servico">📋 Boletins</div>
+                    <div class="servico">🎓 Informações Acadêmicas</div>
+
+                </div>
+
+
+                <h2 class="secao-titulo">
+                    📢 Avisos da Secretaria
+                </h2>
+
+                <div class="avisos">
+
+                    <div class="aviso-card">
+                        📄 Solicitações de documentos possuem prazo de até 3 dias úteis.
+                    </div>
+
+                    <div class="aviso-card">
+                        🎓 Em caso de dúvidas, procure a Secretaria durante o horário de atendimento.
+                    </div>
+
+                </div>
+
+
+                <h2 class="secao-titulo">
+                    💬 Dúvidas Frequentes
+                </h2>
+
+                <div class="faq">
+
+                    <div class="faq-card">
+
+                        <h3>
+                            Como solicitar um documento?
+                        </h3>
+
+                        <p>
+                            A solicitação pode ser realizada diretamente na Secretaria da escola durante o horário de atendimento.
+                        </p>
+
+                    </div>
+
+
+                    <div class="faq-card">
+
+                        <h3>
+                            Quanto tempo leva para o documento ficar pronto?
+                        </h3>
+
+                        <p>
+                            O prazo médio para emissão é de até
+                            <strong>3 dias úteis</strong>.
+                        </p>
+
+                    </div>
+
+
+                    <div class="faq-card">
+
+                        <h3>
+                            Posso atualizar meus dados cadastrais?
+                        </h3>
+
+                        <p>
+                            Sim. Basta comparecer à Secretaria com um documento oficial.
+                        </p>
+
+                    </div>
+
+
+                    <div class="faq-card">
+
+                        <h3>
+                            Onde posso consultar meu boletim?
+                        </h3>
+
+                        <p>
+                            O boletim poderá ser consultado diretamente pelo School Game App quando essa funcionalidade estiver disponível.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================
+                 SOBRE
+            ================================= -->
+
+            <div id="sobre" class="area">
+
+                <h2>ℹ️ Sobre</h2>
+
+                <p class="sobre-texto">
+
+                    O <strong>School Game App</strong> é um aplicativo educacional desenvolvido como Trabalho de Conclusão de Curso (TCC), com o objetivo de tornar o aprendizado mais dinâmico, interativo e acessível.
+
+                    <br><br>
+
+                    A plataforma foi criada para auxiliar os estudantes em sua rotina escolar, reunindo em um único ambiente ferramentas que facilitam os estudos e o acesso às informações da escola.
+
+                    <br><br>
+
+                    O aplicativo conta com a área de <strong>Matérias</strong>, onde os alunos podem tirar dúvidas sobre conteúdos escolares. Na seção de <strong>Mini Games</strong>, os estudantes podem testar seus conhecimentos por meio de desafios, ganhar XP e acompanhar sua evolução.
+
+                    <br><br>
+
+                    Além disso, a área da <strong>Secretaria Escolar</strong> reúne informações importantes, como contatos, horário de atendimento, serviços disponíveis e avisos da escola.
+
+                    <br><br>
+
+                    O School Game App foi desenvolvido inicialmente para a <strong>Escola Estadual Alfredo Cardoso</strong>, com a proposta de incentivar o uso da tecnologia como apoio à educação.
+
+                </p>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+    <footer>
+        Desenvolvido para o TCC • School Game App • 2026
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
